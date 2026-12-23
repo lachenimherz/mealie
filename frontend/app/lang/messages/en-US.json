@@ -900,7 +900,9 @@
     "changes-not-saved": "Some changes couldn't be saved. They stay on this device and will be sent again.",
     "more-options": "More options",
     "fewer-options": "Fewer options",
-    "save-as-new-food": "Save \"{text}\" as a new food"
+    "save-as-new-food": "Save \"{text}\" as a new food",
+    "hide-notes": "Hide notes",
+    "show-notes": "Show notes"
   },
   "sidebar": {
     "backups": "Backups",

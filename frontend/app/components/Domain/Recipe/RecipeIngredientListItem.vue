@@ -15,7 +15,7 @@
     <template v-else-if="parsedIng.recipeLink">
       <SafeMarkdown class="text-bold d-inline" :source="parsedIng.recipeLink" />
       <RecipeIngredientSubstitutions v-if="showSubstitutions" :ingredient="ingredient" :scale="scale" />
-      <SafeMarkdown v-if="parsedIng.note" class="note" :source="parsedIng.note" />
+      <SafeMarkdown v-if="parsedIng.note && showNotes" class="note" :source="parsedIng.note" />
     </template>
     <template v-else>
       <SafeMarkdown
@@ -26,7 +26,7 @@
       <!-- sits before the note, which takes a full block row beneath -->
       <RecipeIngredientSubstitutions v-if="showSubstitutions" :ingredient="ingredient" :scale="scale" />
       <SafeMarkdown
-        v-if="parsedIng.note"
+        v-if="parsedIng.note && showNotes"
         class="note"
         :source="parsedIng.note"
       />
@@ -45,10 +45,13 @@ interface Props {
   // off by default: the shopping list and the add-to-list dialog reuse this row, and a menu
   // button is noise in both. the recipe renderer opts in
   showSubstitutions?: boolean;
+  // Hide supplementary notes without hiding note-only ingredients.
+  showNotes?: boolean;
 }
 const props = withDefaults(defineProps<Props>(), {
   scale: 1,
   showSubstitutions: false,
+  showNotes: true,
 });
 const route = useRoute();
 const auth = useMealieAuth();
