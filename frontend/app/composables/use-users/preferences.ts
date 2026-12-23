@@ -45,6 +45,7 @@ export interface UserRecipePreferences {
 
 export interface UserShoppingListPreferences {
   viewAllLists: boolean;
+  showNotes: boolean;
 }
 
 export interface UserTimelinePreferences {
@@ -171,6 +172,7 @@ export function useShoppingListPreferences(): Ref<UserShoppingListPreferences> {
     "shopping-list-preferences",
     {
       viewAllLists: false,
+      showNotes: true,
     },
     { mergeDefaults: true },
   );

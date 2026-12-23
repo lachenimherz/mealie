@@ -97,6 +97,11 @@
                   color: isSearchOpen ? 'primary' : undefined,
                 }] : []),
                 {
+                  icon: preferences.showNotes ? $globals.icons.messageText : $globals.icons.messageOffOutline,
+                  text: preferences.showNotes ? $t('shopping-list.hide-notes') : $t('shopping-list.show-notes'),
+                  event: 'toggle-notes',
+                },
+                {
                   icon: $globals.icons.contentCopy,
                   text: '',
                   event: 'edit',
@@ -138,6 +143,7 @@
                 },
               ]"
               @search="toggleSearch"
+              @toggle-notes="toggleNotes"
               @edit="edit = true"
               @three-dot="threeDot = true"
               @check="openCheckAll"
@@ -236,6 +242,7 @@
                         :units="allUnits || []"
                         :foods="allFoods || []"
                         :recipes="recipeMap"
+                        :show-notes="preferences.showNotes"
                         @checked="(item) => {
                           saveListItem(item);
                           itemCheckedToast(item);
@@ -296,6 +303,7 @@
                   :labels="allLabels || []"
                   :units="allUnits || []"
                   :foods="allFoods || []"
+                  :show-notes="preferences.showNotes"
                   @checked="saveListItem"
                   @save="saveListItem"
                   @delete="deleteListItem(item)"
@@ -392,6 +400,7 @@ import { useShoppingListPage } from "~/composables/shopping-list-page/use-shoppi
 import { useLabelStore, useUnitStore, useFoodStore } from "~/composables/store";
 import { alert } from "~/composables/use-toast";
 import type { ShoppingListItemOut } from "~/lib/api/types/household";
+import { useShoppingListPreferences } from "~/composables/use-users/preferences";
 
 definePageMeta({
   middleware: ["auth"],
@@ -409,9 +418,14 @@ const id = route.params.id as string;
 
 const editingItem = ref<string | undefined>(undefined);
 const shoppingListPage = useShoppingListPage(id);
+const preferences = useShoppingListPreferences();
 const { store: allLabels } = useLabelStore();
 const { store: allUnits } = useUnitStore();
 const { store: allFoods } = useFoodStore();
+
+function toggleNotes() {
+  preferences.value.showNotes = !preferences.value.showNotes;
+}
 
 function itemCheckedToast(item: ShoppingListItemOut) {
   setTimeout(() => {

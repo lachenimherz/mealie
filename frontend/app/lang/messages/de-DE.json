@@ -900,7 +900,9 @@
     "changes-not-saved": "Einige Änderungen konnten nicht gespeichert werden. Sie bleiben auf diesem Gerät und werden erneut gesendet.",
     "more-options": "Mehr Optionen",
     "fewer-options": "Weniger Optionen",
-    "save-as-new-food": "„{text}“ als neues Lebensmittel speichern"
+    "save-as-new-food": "„{text}“ als neues Lebensmittel speichern",
+    "hide-notes": "Notizen ausblenden",
+    "show-notes": "Notizen einblenden"
   },
   "sidebar": {
     "backups": "Sicherungen",

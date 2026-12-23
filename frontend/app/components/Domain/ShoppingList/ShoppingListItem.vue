@@ -34,7 +34,7 @@
               :class="listItem.checked ? 'strike-through' : ''"
               style="min-width: 0;"
             >
-              <RecipeIngredientListItem :ingredient="listItem" />
+              <RecipeIngredientListItem :ingredient="listItem" :show-notes="showNotes" />
             </div>
           </div>
         </v-col>
@@ -190,6 +190,10 @@ const props = defineProps({
   edit: {
     type: Boolean,
     default: false,
+  },
+  showNotes: {
+    type: Boolean,
+    default: true,
   },
 });
 
