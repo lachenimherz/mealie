@@ -4,6 +4,7 @@ import { createVuetify } from "vuetify";
 import * as components from "vuetify/components";
 import * as directives from "vuetify/directives";
 import ShoppingListItem from "./ShoppingListItem.vue";
+import RecipeIngredientListItem from "../Recipe/RecipeIngredientListItem.vue";
 import { useLocales } from "~/composables/use-locales";
 import type { ShoppingListItemOut } from "~/lib/api/types/household";
 
@@ -48,5 +49,58 @@ describe("ShoppingListItem", () => {
     });
 
     expect(wrapper.find("input[type='checkbox']").attributes("aria-label")).toBe("3 apples");
+  });
+
+  test("passes note visibility to the ingredient component", async () => {
+    const item = {
+      id: "item-1",
+      shoppingListId: "list-1",
+      checked: false,
+      position: 0,
+      quantity: 3,
+      unit: null,
+      food: { id: "food-1", name: "apple" },
+      note: "sour",
+      display: "3 apples",
+      recipeReferences: [],
+    } as unknown as ShoppingListItemOut;
+
+    const wrapper = mount(ShoppingListItem, {
+      props: {
+        modelValue: item,
+        labels: [],
+        units: [],
+        foods: [],
+      },
+      global: {
+        plugins: [vuetify],
+        mocks: {
+          $globals: {
+            icons: new Proxy({}, { get: (_, name) => String(name) }),
+          },
+        },
+        stubs: {
+          RecipeIngredientListItem: true,
+          ShoppingListItemEditor: true,
+          RecipeList: true,
+        },
+      },
+    });
+
+    const ingredientComponent = wrapper.findComponent(
+      RecipeIngredientListItem,
+    );
+
+    expect(ingredientComponent.props("showNotes")).toBe(true);
+
+    await wrapper.setProps({ showNotes: false });
+
+    expect(ingredientComponent.props("showNotes")).toBe(false);
+
+    await wrapper.setProps({ showNotes: true });
+
+    expect(ingredientComponent.props("showNotes")).toBe(true);
+
+    wrapper.unmount();
   });
 });
